@@ -25,6 +25,7 @@ function layout_start(array $meta): void
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="drk-version" content="2026-12-21-aktion">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <?php if (!empty($meta['noindex'])): ?>

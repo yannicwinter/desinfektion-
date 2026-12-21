@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 const HIORG_BASE = 'https://www.hiorg-server.de/';
+const HIORG_EXTRA = ['brandschutzhelfer' => ['4435', 'Aktion']];
 
 function hiorg_list_url(string $id): string
 {
@@ -103,6 +104,10 @@ function hiorg_ids(array $course): array
         if ($id !== '') {
             $out[] = [$id, $label];
         }
+    }
+    $extra = HIORG_EXTRA[$course['slug'] ?? ''] ?? null;
+    if ($out && $extra && !in_array($extra[0], array_column($out, 0), true)) {
+        $out[] = $extra;
     }
     return $out;
 }
