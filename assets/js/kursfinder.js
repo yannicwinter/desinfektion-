@@ -223,7 +223,9 @@
       cal.appendChild(el('small', null, x.month));
       cal.appendChild(el('strong', null, x.day));
       var info = el('span', 'kf__info');
-      info.appendChild(el('strong', null, x.label + (x.time ? ' · ' + x.time + ' Uhr' : '')));
+      var head = el('strong', null, x.label + (x.time ? ' · ' + x.time + ' Uhr' : ''));
+      if (x.variant && /aktion|angebot|sonderpreis/i.test(x.variant)) head.appendChild(el('span', 'date__var date__var--aktion', x.variant));
+      info.appendChild(head);
       info.appendChild(el('span', null, (x.ort || x.place) + (x.price ? ' · ' + x.price : '')));
       if (x.free) info.appendChild(el('span', 'kf__free' + (x.few ? ' kf__free--few' : ''), x.free));
       card.appendChild(cal);

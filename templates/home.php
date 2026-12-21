@@ -31,6 +31,7 @@ layout_start([
 </section>
 
 <?php include __DIR__ . '/partials/suche.php'; ?>
+<?= aktion_teaser(null, 'aktion--home') ?>
 
 <section class="section">
   <div class="wrap">

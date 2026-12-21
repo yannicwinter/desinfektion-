@@ -35,6 +35,7 @@ page_head('', $c['title'], $c['teaser'], [[$catTitle, $cat], [$c['title'], cours
   </div>
 </div>
 
+<?= count(hiorg_ids($c)) > 1 ? aktion_teaser($cat, 'aktion--kurs') : '' ?>
 <section class="section">
   <div class="wrap kgrid">
     <div class="reveal">

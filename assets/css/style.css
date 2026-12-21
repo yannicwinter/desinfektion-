@@ -889,3 +889,35 @@ body.maint-page { padding: 0 !important; margin: 0; }
 @media (max-width:760px){.bgbox{padding:18px}.bgbox__steps{grid-template-columns:1fr}}
 .bgbox a:not(.btn){color:var(--red);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:380px){.kf__logo{height:26px}.kf__head{padding-left:12px}.kf__title span{white-space:normal}}
+
+.aktion{padding:40px 0 0}
+.aktion--kurs{padding:48px 0 0}
+.aktion--cat{padding:48px 0 0}
+.aktion__box{position:relative;display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;padding:28px 32px;border:2px solid var(--red);border-radius:8px;background:var(--red-t)}
+.aktion__tag{position:absolute;top:-13px;left:24px;padding:3px 12px;border-radius:4px;background:var(--red);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.aktion__title{margin:0 0 6px;font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--ink)}
+.aktion__txt p{margin:0;color:var(--text)}
+.aktion__dates{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.aktion__dates a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid #F2B8B9;border-radius:6px;background:#fff;color:var(--ink);font-size:15px;text-decoration:none}
+.aktion__dates a:hover{border-color:var(--red)}
+.aktion__dates .i{width:18px;height:18px;color:var(--red)}
+.aktion__more{display:inline-block;margin-top:8px;font-size:14px;color:var(--muted)}
+.aktion__cta{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.aktion__price{margin:0;line-height:1.1}
+.aktion__price s{display:block;color:var(--muted);font-size:16px}
+.aktion__price b{display:block;color:var(--red);font-size:40px;font-weight:700}
+.aktion__price small{color:var(--muted);font-size:13px}
+.date--aktion{box-shadow:inset 3px 0 0 var(--red)}
+.date__var--aktion{background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.06em}
+.date__price s{color:var(--muted);font-weight:400;font-size:.85em;margin-right:2px}
+@media (max-width:760px){
+  .aktion{padding-top:32px}
+  .aktion__box{grid-template-columns:1fr;padding:24px 18px 20px}
+  .aktion__cta{align-items:stretch;text-align:left;flex-direction:column}
+  .aktion__price{display:flex;align-items:baseline;gap:10px}
+  .aktion__price s{display:inline;order:2}
+  .aktion__price b{display:inline;font-size:32px}
+  .aktion__price small{order:3}
+  .aktion__cta .btn{justify-content:center}
+}
+.sidebox .date--aktion .date__price,.dates--compact .date--aktion .date__price{display:block;min-width:0;font-size:15px;white-space:nowrap}

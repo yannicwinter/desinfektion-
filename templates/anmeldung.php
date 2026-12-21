@@ -21,7 +21,7 @@ layout_start([
 <section class="phead">
   <div class="wrap">
     <?= crumbs_html([['Termine', 'termine'], [$current['title'], 'termine/' . $current['slug']], ['Anmeldung', 'termine/' . $current['slug']]]) ?>
-    <h1 class="h1">Anmeldung: <?= e($current['title']) ?></h1>
+    <h1 class="h1">Anmeldung: <?= e($current['title']) ?><?php if (is_aktion($it)): ?> <span class="date__var date__var--aktion"><?= e($it['variant']) ?></span><?php endif; ?></h1>
   </div>
 </section>
 <section class="section section--tight signup">
@@ -36,7 +36,7 @@ layout_start([
           <ul class="signup__facts">
             <?php if ($it['details']): ?><li><?= icon('pin') ?><span><?= e($it['details']) ?></span></li><?php endif; ?>
             <?php if ($it['free']): ?><li><?= icon('users') ?><span><?= e($it['free']) ?></span></li><?php endif; ?>
-            <?php if ($it['price']): ?><li><?= icon('check') ?><span><?= e($it['price']) ?><?= course_bg($current) ? ' · Betriebe: Abrechnung über BG möglich' : '' ?></span></li><?php endif; ?>
+            <?php if ($it['price']): ?><li><?= icon('check') ?><span><?php if (is_aktion($it) && ($current['price'] ?? '') !== '' && $current['price'] !== $it['price']): ?><b>Aktionspreis <?= e($it['price']) ?></b> statt <s><?= e($current['price']) ?></s><?php else: ?><?= e($it['price']) ?><?php endif; ?><?= course_bg($current) ? ' · Betriebe: Abrechnung über BG möglich' : '' ?></span></li><?php endif; ?>
           </ul>
           <?= place_notice([$it]) ?>
           <?php if (($bg = doc_url('bg-formular')) && course_bg($current)): ?><p class="small docs-line"><?= icon('info') ?> <span>Über den Arbeitgeber? <a href="<?= e($bg) ?>" target="_blank" rel="noopener">Abrechnungsformular (PDF)</a> ausgefüllt zum Kurs mitbringen.<?php if ($ex = site('bg_ausnahme')): ?> <?= inline($ex) ?><?php endif; ?></span></p><?php endif; ?>

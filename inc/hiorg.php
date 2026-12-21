@@ -543,6 +543,8 @@ function render_dates(array $items, array $opt = []): string
             $when .= ' – ' . de_date($it['end'], 'WW, D. MMM');
         }
         $full = $it['status'] === 'full' || empty($it['bookable'] ?? true);
+        $aktion = is_aktion($it);
+        $regular = (string) ($c['price'] ?? '');
         if ($groupMonths && $d->format('Y-m') !== $lastMonth) {
             $lastMonth = $d->format('Y-m');
             echo '<li class="dates__month" data-month="' . $lastMonth . '">' . $months[(int) $d->format('n')] . ' ' . $d->format('Y') . '</li>';
@@ -551,10 +553,10 @@ function render_dates(array $items, array $opt = []): string
         $time = $it['time'] ? $it['time'] . ' Uhr' : '';
         $place = $it['details'] ? hiorg_place_short($it['details']) : '';
         ?>
-<li class="date<?= $full ? ' date--full' : '' ?>" data-art="<?= e($it['variant'] ?? '') ?>" data-kurs="<?= e($c['slug'] ?? '') ?>" data-ort="<?= e(hiorg_town($it['details'])) ?>" data-monat="<?= $d->format('Y-m') ?>" data-wtag="<?= $d->format('N') ?>">
+<li class="date<?= $full ? ' date--full' : '' ?><?= $aktion ? ' date--aktion' : '' ?>" data-art="<?= e($it['variant'] ?? '') ?>" data-kurs="<?= e($c['slug'] ?? '') ?>" data-ort="<?= e(hiorg_town($it['details'])) ?>" data-monat="<?= $d->format('Y-m') ?>" data-wtag="<?= $d->format('N') ?>">
   <time class="date__cal" datetime="<?= $d->format('Y-m-d') ?>"><span><?= de_date($d, 'MMM') ?></span><strong><?= $d->format('j') ?></strong></time>
   <div class="date__info">
-    <span class="date__title"><?= $showCourse ? e($c['title'] ?? '') : e($when) ?><?php if (!empty($it['variant'])): ?> <span class="date__var"><?= e($it['variant']) ?></span><?php endif; ?></span>
+    <span class="date__title"><?= $showCourse ? e($c['title'] ?? '') : e($when) ?><?php if (!empty($it['variant'])): ?> <span class="date__var<?= $aktion ? ' date__var--aktion' : '' ?>"><?= e($it['variant']) ?></span><?php endif; ?></span>
     <span class="date__meta">
       <span><?= icon('clock') ?><?= e(trim(($showCourse ? $when : '') . ($showCourse && $time ? ' · ' : '') . $time)) ?></span>
       <?php if ($place): ?><span title="<?= e($it['details']) ?>"><?= icon('pin') ?><?= e($place) ?></span><?php endif; ?>
@@ -565,7 +567,7 @@ function render_dates(array $items, array $opt = []): string
       <span class="tag-full"><?= e($it['free'] ?: 'Ausgebucht') ?></span>
     <?php else: ?>
       <?php if ($it['free']): ?><span class="date__free date__free--<?= e($it['status']) ?>"><span class="dot"></span><?= e($it['free']) ?></span><?php endif; ?>
-      <?php if ($showPrice && $it['price']): ?><span class="date__price"><?= e($it['price']) ?></span><?php endif; ?>
+      <?php if (($showPrice || $aktion) && $it['price']): ?><span class="date__price"><?php if ($aktion && $regular !== '' && $regular !== $it['price']): ?><s><?= e($regular) ?></s> <?php endif; ?><?= e($it['price']) ?></span><?php endif; ?>
       <a class="btn btn--red btn--sm" href="<?= e($book) ?>"<?= $book === $it['link'] ? ' target="_blank" rel="noopener"' : '' ?>>Buchen</a>
     <?php endif; ?>
   </div>

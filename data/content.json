@@ -24,7 +24,9 @@
         "instagram_links": "",
         "hinweis_ort": "Achim",
         "hinweis_text": "Am Standort in der Bahnhofstraße kann es wegen Baumaßnahmen zu Beeinträchtigungen kommen. Bitte den aktuellen Umleitungsempfehlungen folgen – eine Zufahrt zum DRK-Gebäude soll dauerhaft gegeben sein.",
-        "bg_ausnahme": "**Nicht für Mitgliedsbetriebe von DGUV, BGW und BGN:** Hier ist vorher eine Kostenübernahme der BG nötig. Die Bestätigung bitte vorab im Original an uns senden."
+        "bg_ausnahme": "**Nicht für Mitgliedsbetriebe von DGUV, BGW und BGN:** Hier ist vorher eine Kostenübernahme der BG nötig. Die Bestätigung bitte vorab im Original an uns senden.",
+        "aktion_titel": "",
+        "aktion_text": ""
     },
     "pages": {
         "home": {
@@ -402,7 +404,7 @@
             "learn": "Rechtsgrundlagen\nGrundzüge des Brandschutzes\nBetriebliche Brandschutzorganisation\nLöschmittel & Feuerlöscher\nGefahren durch Brände & Verhalten im Brandfall\nLöschübung am Brandsimulator",
             "facts": "Dauer: 5 UE à 45 Min.\nPreis: 125 € pro Person\nZeiten: 09:00–13:00 oder 13:00–18:00 Uhr\nAuffrischung: empfohlen alle 3–5 Jahre\nKosten: trägt der Arbeitgeber",
             "price": "125 €",
-            "hiorg_id": "3870",
+            "hiorg_id": "3870, 4435:Aktion",
             "cta": "termine",
             "featured": "1",
             "active": "1",

@@ -70,7 +70,7 @@ if ($slug !== '') {
     <?php if ($items): ?>
     <?php $fo = date_filter_options($items); ?>
     <form class="dates-tools" data-date-filter onsubmit="return false">
-      <?php foreach (['art' => ['Art', 'Ausbildung & Fortbildung'], 'ort' => ['Ort', 'Alle Orte'], 'monat' => ['Monat', 'Alle Monate'], 'wtag' => ['Wochentag', 'Alle Tage']] as $key => [$label, $allLabel]): if (count($fo[$key]) < 2 && !($key === 'wtag' && !empty($_GET['wann'])) && !($key === 'ort' && !empty($_GET['ort']))) continue; ?>
+      <?php foreach (['art' => ['Art', 'Alle Termine'], 'ort' => ['Ort', 'Alle Orte'], 'monat' => ['Monat', 'Alle Monate'], 'wtag' => ['Wochentag', 'Alle Tage']] as $key => [$label, $allLabel]): if (count($fo[$key]) < ($key === 'art' ? 1 : 2) && !($key === 'wtag' && !empty($_GET['wann'])) && !($key === 'ort' && !empty($_GET['ort']))) continue; ?>
       <label class="field field--inline"><span class="sr-only"><?= $label ?></span>
         <?php $pre = (string) ($_GET[['ort' => 'ort', 'wtag' => 'wann', 'art' => 'art'][$key] ?? ''] ?? ''); ?>
         <select name="<?= $key ?>" data-nice aria-label="<?= $label ?>"><option value=""><?= $allLabel ?></option>

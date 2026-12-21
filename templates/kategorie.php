@@ -21,6 +21,7 @@ layout_start([
 page_head('', $P('title'), $P('lead'), [[$P('title'), $category]], '', $isFire ? 'hero' : $category, true);
 $searchCategory = $category;
 include __DIR__ . '/partials/suche.php';
+echo aktion_teaser($category, 'aktion--cat');
 ?>
 
 <?php if ($wege = lines($P('wege'))): ?>

@@ -466,6 +466,49 @@ function compare_table(string $data, string $note = '', string $title = 'Welcher
     return $h . '</div>';
 }
 
+function is_aktion(array $it): bool
+{
+    return (bool) preg_match('/aktion|angebot|sonderpreis/iu', (string) ($it['variant'] ?? ''));
+}
+
+function aktion_items(?string $category = null): array
+{
+    static $memo = [];
+    $key = (string) $category;
+    if (!isset($memo[$key])) {
+        $courses = array_filter(listed_courses($category), fn($c) => count(hiorg_ids($c)) > 1);
+        $memo[$key] = $courses ? array_values(array_filter(hiorg_dates_all(array_values($courses)), fn($it) => is_aktion($it) && $it['status'] !== 'full' && !empty($it['bookable']))) : [];
+    }
+    return $memo[$key];
+}
+
+function aktion_teaser(?string $category = null, string $class = ''): string
+{
+    $items = aktion_items($category);
+    if (!$items) {
+        return '';
+    }
+    $first = $items[0];
+    $c = $first['course'];
+    $price = (string) $first['price'];
+    $regular = (string) ($c['price'] ?? '');
+    $cheaper = $price !== '' && $regular !== '' && $price !== $regular;
+    $title = site('aktion_titel') ?: ($c['title'] . ' zum Aktionspreis');
+    $text = site('aktion_text') ?: ($cheaper ? 'Ausgewählte Termine für ' . $price . ' statt ' . $regular . ' pro Person – solange Plätze frei sind.' : 'Ausgewählte Termine zum Sonderpreis – solange Plätze frei sind.');
+    $dates = [];
+    foreach (array_slice($items, 0, 3) as $it) {
+        $place = hiorg_town($it['details']) ?: hiorg_place_short($it['details']);
+        $dates[] = '<li><a href="' . e(site('hiorg_booking') !== 'tab' && $it['kid'] ? url('termine/' . $c['slug'] . '/anmeldung/' . $it['kid']) : $it['link']) . '">' . icon('calendar') . '<span><b>' . e(de_date($it['date'], 'WW, D. MMM')) . '</b>' . ($place ? ' · ' . e($place) : '') . '</span></a></li>';
+    }
+    $more = count($items) > 3 ? '<span class="aktion__more">+ ' . (count($items) - 3) . ' weitere</span>' : '';
+    return '<section class="aktion ' . e($class) . '" aria-label="Aktion"><div class="wrap"><div class="aktion__box reveal">'
+        . '<span class="aktion__tag">Aktion</span>'
+        . '<div class="aktion__txt"><h2 class="aktion__title">' . e($title) . '</h2><p>' . e($text) . '</p><ul class="aktion__dates">' . implode('', $dates) . '</ul>' . $more . '</div>'
+        . '<div class="aktion__cta">' . ($price !== '' ? '<p class="aktion__price">' . ($cheaper ? '<s>' . e($regular) . '</s>' : '') . '<b>' . e($price) . '</b><small>pro Person</small></p>' : '')
+        . '<a class="btn btn--red" href="' . url('termine/' . $c['slug']) . '?art=' . rawurlencode((string) $first['variant']) . '">' . icon('calendar') . ' Aktionstermine ansehen</a></div>'
+        . '</div></div></section>';
+}
+
 function bg_box(string $class = ''): string
 {
     $pdf = doc_url('bg-formular');

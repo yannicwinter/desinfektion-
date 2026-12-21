@@ -73,6 +73,8 @@ const SITE_LABELS = [
     'form_recipient' => 'Empfänger des Kontaktformulars (nur ohne Microsoft 365 – sonst geht alles an das Graph-Postfach)', 'street' => 'Straße', 'zip' => 'PLZ', 'city' => 'Ort', 'region' => 'Bundesland',
     'topbar' => 'Text in der dunklen Leiste ganz oben',
     'instagram' => 'Instagram-Link',
+    'aktion_titel' => 'Aktion: Überschrift (leer = automatisch, z. B. „Brandschutz- & Evakuierungshelfer zum Aktionspreis“)',
+    'aktion_text' => 'Aktion: Text (leer = automatisch mit Aktionspreis und Normalpreis)',
     'hinweis_ort' => 'Hinweis bei Terminen: Ort (z. B. Achim) – leer = kein Hinweis',
     'bg_ausnahme' => 'BG-Abrechnung: Ausnahmen (erscheint im Kasten „Abrechnung über die Berufsgenossenschaft“, **fett** möglich)',
     'hinweis_text' => 'Hinweis bei Terminen: Text (z. B. Baumaßnahmen); die Skizzen kommen unter „Dokumente“',
