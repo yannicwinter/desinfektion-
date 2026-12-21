@@ -66,8 +66,29 @@ function content(bool $reload = false): array
     if ($c === null || $reload) {
         $json = is_file(CONTENT_FILE) ? file_get_contents(CONTENT_FILE) : '{}';
         $c = json_decode((string) $json, true) ?: [];
+        if (!$reload && $c && content_migrate($c)) {
+            save_content($c);
+        }
     }
     return $c;
+}
+
+function content_migrate(array &$c): bool
+{
+    $done = (array) ($c['_migrations'] ?? []);
+    $changed = false;
+    if (!in_array('aktion-4435', $done, true)) {
+        foreach ($c['courses'] ?? [] as $i => $k) {
+            $ids = trim((string) ($k['hiorg_id'] ?? ''));
+            if (($k['slug'] ?? '') === 'brandschutzhelfer' && !preg_match('/\b4435\b/', $ids)) {
+                $c['courses'][$i]['hiorg_id'] = ($ids === '' ? '3870' : $ids) . ', 4435:Aktion';
+            }
+        }
+        $done[] = 'aktion-4435';
+        $changed = true;
+    }
+    $c['_migrations'] = $done;
+    return $changed;
 }
 
 function save_content(array $data): bool
